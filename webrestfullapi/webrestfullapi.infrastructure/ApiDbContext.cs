@@ -26,8 +26,8 @@ namespace webrestfullapi.infrastructure
 
             modelBuilder.Entity<Product>(a =>
             {
-                a.Property<int>("ProductId");
-                a.HasKey("ProductId");
+                a.Property<int>("ProdId");
+                a.HasKey("ProdId");
             });
 
 

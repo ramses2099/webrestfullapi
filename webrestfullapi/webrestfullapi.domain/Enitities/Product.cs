@@ -8,7 +8,7 @@ namespace webrestfullapi.domain.Enitities
 {
     public class Product
     {
-        public int ProductId { get; set; }
+        public int ProdId { get; set; }
         public string Description { get; set; } = string.Empty;
         public decimal Discount { get; set; }
         public int UnitPrice { get; set; }

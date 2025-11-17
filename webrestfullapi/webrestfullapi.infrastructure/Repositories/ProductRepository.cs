@@ -28,7 +28,7 @@ namespace webrestfullapi.infrastructure.Repositories
 
         public async Task<bool> DeleteProduct(int ProductId)
         {
-            var product = await this._db.Products.FirstOrDefaultAsync(x => x.ProductId == ProductId);
+            var product = await this._db.Products.FirstOrDefaultAsync(x => x.ProdId == ProductId);
             if (product != null)
             {
                 this._db.Products.Remove(product);
@@ -44,13 +44,13 @@ namespace webrestfullapi.infrastructure.Repositories
 
         public async Task<Product?> GetProductById(int ProductId)
         {
-            var product = await this._db.Products.FirstOrDefaultAsync(x => x.ProductId == ProductId);
+            var product = await this._db.Products.FirstOrDefaultAsync(x => x.ProdId == ProductId);
             return product;
         }
 
         public async Task<Product> UpdateProduct(int ProductId, Product product)
         {
-            var prod = await this._db.Products.FirstOrDefaultAsync(x => x.ProductId == ProductId);
+            var prod = await this._db.Products.FirstOrDefaultAsync(x => x.ProdId == ProductId);
             if (prod != null)
             {
                 prod.Description = product.Description;

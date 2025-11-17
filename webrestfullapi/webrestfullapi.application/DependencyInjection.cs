@@ -8,8 +8,9 @@ namespace webrestfullapi.application
 {
     public static class DependencyInjection
     {
-        public static IServiceCollection AddApplicationService(this IServiceCollection services, IConfiguration configuration)
-        {           
+        public static IServiceCollection AddApplicationDI(this IServiceCollection services)
+        {
+            services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblies(typeof(DependencyInjection).Assembly));
 
             return services;
         }
