@@ -1,0 +1,10 @@
+services:
+  app-seq:
+    image: datalust/seq:latest
+    container_name: app-seq
+    environment:
+      - ACCEPT_EULA=Y
+      - SEQ_PASSWORD=pwd123
+    ports:
+      - 5341:5341
+      - 8009:80 

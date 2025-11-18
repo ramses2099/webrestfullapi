@@ -1,14 +1,23 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using System.Net;
 using webrestfullapi.domain.Enitities;
+using Microsoft.Extensions.Logging;
 
 namespace webrestfullapi.infrastructure
 {
     public class ApiDbContext : DbContext
     {
+
+        private readonly ILogger<ApiDbContext> _logger;
+
         public ApiDbContext() { }
 
-        public ApiDbContext(DbContextOptions<ApiDbContext> options) : base(options) { }
+        public ApiDbContext(DbContextOptions<ApiDbContext> options, ILogger<ApiDbContext> logger) : base(options)
+        {
+
+            this._logger = logger;
+            _logger.LogDebug("DbContext created.");
+        }
 
         #region METHODS
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
@@ -37,7 +46,7 @@ namespace webrestfullapi.infrastructure
 
         #endregion
 
-            #region DBSET
+        #region DBSET
 
         public DbSet<Product> Products { get; set; }
 
